@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Électro & Solaire — Abdou Rahaman | Tanout</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --text: #14181f;
+      --muted: #5c6675;
+      --accent: #0f766e;
+      --whatsapp: #16a34a;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 96px;
+    }
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 68px;
+      gap: 10px;
+    }
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .avatar-sm {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      object-fit: cover;
+      border: 2px solid var(--accent);
+      flex-shrink: 0;
+      background: #e6f4f1;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 1rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-wa { background: var(--whatsapp); color: #fff; }
+    .btn-outline { background: var(--card); border: 1px solid var(--border); color: var(--text); }
+
+    .hero {
+      padding: 28px 0 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 20px;
+    }
+    .hero-text { flex: 1 1 320px; }
+    .hero h1 { font-size: clamp(1.55rem, 4vw, 2.3rem); line-height: 1.15; margin-bottom: 10px; }
+    .hero p { color: var(--muted); max-width: 640px; margin-bottom: 18px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .owner-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 260px;
+    }
+    .avatar-lg {
+      width: 62px;
+      height: 62px;
+      border-radius: 999px;
+      object-fit: cover;
+      border: 2px solid var(--accent);
+      flex-shrink: 0;
+      background: #e6f4f1;
+    }
+    .owner-meta strong { display: block; font-size: 0.95rem; }
+    .owner-meta span { display: block; font-size: 0.85rem; color: var(--muted); }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 18px 0;
+      align-items: center;
+    }
+    .search-input {
+      flex: 1 1 240px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: 0.95rem;
+    }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .thumb {
+      height: 175px;
+      background: linear-gradient(135deg, #e6f4f1, #dbeafe);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      overflow: hidden;
+    }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .card-body { padding: 14px; display: flex; flex-direction: column; flex: 1; }
+    .cat { font-size: 0.78rem; color: var(--accent); font-weight: 700; text-transform: uppercase; margin-bottom: 4px; }
+    .price { font-weight: 800; color: var(--text); font-size: 1rem; margin: 4px 0 8px; }
+    .desc { color: var(--muted); font-size: 0.88rem; margin-bottom: 14px; flex: 1; }
+
+    .cart-bar {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      padding: 12px 16px;
+      box-shadow: 0 -6px 20px rgba(0,0,0,0.06);
+      z-index: 20;
+    }
+    .cart-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    footer {
+      margin-top: 36px;
+      padding: 24px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand-wrap">
+        <img class="avatar-sm" id="header-avatar" src="owner.jpg" alt="Abdou Rahaman" onerror="this.style.display='none';" />
+        <div class="brand" id="store-name">Électro & Solaire — Abdou Rahaman</div>
+      </div>
+      <a class="btn btn-outline" href="#catalogue">Catalogue</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Électronique, solaire, réseau & électroménager à Tanout.</h1>
+        <p>Commande directe sur WhatsApp, prix sur devis ou à confirmer selon disponibilité. Livraison locale à Tanout.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#catalogue">Voir les produits</a>
+          <button class="btn btn-wa" id="hero-wa" type="button">WhatsApp : +227 97 57 27 18</button>
+        </div>
+      </div>
+      <div class="owner-card">
+        <img class="avatar-lg" id="owner-avatar" src="owner.jpg" alt="Abdou Rahaman Ibrahim Abdou" onerror="this.style.display='none';" />
+        <div class="owner-meta">
+          <strong id="owner-name">Abdou Rahaman Ibrahim Abdou</strong>
+          <span id="owner-location">Tanout, Niger</span>
+          <span id="owner-phone">Tél/WhatsApp : +227 97 57 27 18</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalogue">
+      <div class="toolbar">
+        <input class="search-input" id="search" type="search" placeholder="Rechercher (Starlink, MikroTik, congélateur, batterie...)" />
+        <div class="filters" id="filters"></div>
+      </div>
+      <div class="grid" id="products-grid"></div>
+    </section>
+  </main>
+
+  <div class="cart-bar">
+    <div class="cart-inner">
+      <div>
+        <strong id="cart-summary">Panier : 0 article</strong>
+        <div id="cart-total" style="color: var(--muted); font-size: 0.88rem;">Prix à confirmer sur WhatsApp</div>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-outline" id="clear-cart" type="button">Vider</button>
+        <button class="btn btn-wa" id="checkout-wa" type="button">Commander</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container footer-inner" id="footer-info"></div>
+  </footer>
+
+  <script>
+    // === INFOS BOUTIQUE (MODIFIABLES À TOUT MOMENT) ===
+    const CONFIG = {
+      owner: "Abdou Rahaman Ibrahim Abdou",
+      ownerPhoto: "owner.jpg",
+      storeName: "Électro & Solaire — Abdou Rahaman",
+      whatsappPhone: "22797572718",
+      location: "Tanout, Niger",
+      hours: "Tous les jours",
+      currency: "FCFA",
+      categories: ["Tout", "Énergie & Solaire", "Froid & Cuisine", "Gaming & Audio", "Réseau & Starlink"],
+      products: [
+        { id: 1, cat: "Froid & Cuisine", image: "142272.jpg", emoji: "❄️", name: "Congélateur coffre Snowsea (double couvercle)", price: 0, desc: "Grand volume, idéal maison ou commerce." },
+        { id: 2, cat: "Froid & Cuisine", image: "142278.jpg", emoji: "🧊", name: "Vitrine réfrigérée verticale Snowsea", price: 0, desc: "Porte vitrée éclairée pour boissons." },
+        { id: 3, cat: "Froid & Cuisine", image: "142282.jpg", emoji: "❄️", name: "Congélateur coffre Snowsea compact", price: 0, desc: "Format pratique, basse consommation." },
+        { id: 4, cat: "Froid & Cuisine", image: "142276.jpg", emoji: "❄️", name: "Congélateur coffre Hisense", price: 0, desc: "Conservation rapide et durable." },
+        { id: 5, cat: "Froid & Cuisine", image: "142259.jpg", emoji: "🧊", name: "Réfrigérateur vertical LG", price: 0, desc: "Modèle inox grande capacité." },
+        { id: 6, cat: "Froid & Cuisine", image: "142313.jpg", emoji: "🔥", name: "Cuisinière à gaz Maxi 60x90", price: 0, desc: "4 feux gaz + 2 plaques électriques." },
+        { id: 7, cat: "Énergie & Solaire", image: "140144.jpg", emoji: "🔋", name: "Batterie solaire Solar King SKTT-2500 WH", price: 0, desc: "Batterie tubulaire pour kit solaire." },
+        { id: 8, cat: "Énergie & Solaire", image: "140143.jpg", emoji: "⚡", name: "Batterie lithium FelicitySolar 12V 100Ah", price: 0, desc: "1.28 kWh longue durée de vie." },
+        { id: 9, cat: "Énergie & Solaire", image: "", emoji: "☀️", name: "Panneaux solaires", price: 0, desc: "Différentes puissances disponibles." },
+        { id: 10, cat: "Énergie & Solaire", image: "", emoji: "🎛️", name: "Contrôleurs de charge solaire", price: 0, desc: "Régulation et protection batterie." },
+        { id: 11, cat: "Gaming & Audio", image: "142280.jpg", emoji: "🔊", name: "Boomer / Enceinte portable Ailipu SP-35100", price: 0, desc: "Batterie intégrée, son puissant." },
+        { id: 12, cat: "Gaming & Audio", image: "", emoji: "🎮", name: "PlayStation & Manettes", price: 0, desc: "Consoles et accessoires gaming." },
+        { id: 13, cat: "Réseau & Starlink", image: "", emoji: "🛰️", name: "Kits Starlink", price: 0, desc: "Internet satellite haut débit." },
+        { id: 14, cat: "Réseau & Starlink", image: "", emoji: "📡", name: "Routeurs MikroTik", price: 0, desc: "Gestion Wi-Fi Zone et routage." },
+        { id: 15, cat: "Réseau & Starlink", image: "", emoji: "📶", name: "Antennes Wavlink & Grandstream", price: 0, desc: "Couverture longue portée et points d'accès." },
+        { id: 16, cat: "Réseau & Starlink", image: "", emoji: "🔌", name: "Câbles Ethernet", price: 0, desc: "Câblage réseau intérieur et extérieur." },
+        { id: 17, cat: "Réseau & Starlink", image: "", emoji: "📺", name: "Décodeurs Smart & Strong", price: 0, desc: "Réception TV et solutions satellites." },
+        { id: 18, cat: "Froid & Cuisine", image: "", emoji: "🧯", name: "Équip
